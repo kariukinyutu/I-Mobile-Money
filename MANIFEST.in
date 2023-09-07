@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include iteers_mobile_money *.css
+recursive-include iteers_mobile_money *.csv
+recursive-include iteers_mobile_money *.html
+recursive-include iteers_mobile_money *.ico
+recursive-include iteers_mobile_money *.js
+recursive-include iteers_mobile_money *.json
+recursive-include iteers_mobile_money *.md
+recursive-include iteers_mobile_money *.png
+recursive-include iteers_mobile_money *.py
+recursive-include iteers_mobile_money *.svg
+recursive-include iteers_mobile_money *.txt
+recursive-exclude iteers_mobile_money *.pyc
