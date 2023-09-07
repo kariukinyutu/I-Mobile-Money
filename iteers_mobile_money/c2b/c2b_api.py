@@ -74,8 +74,8 @@ def register():
 	req_body = {
 		"ShortCode":organization_shortcode,
 		"ResponseType":transaction_state,
-		"ConfirmationURL": base_url +"/iteers_mobile_money.c2b_api.confirm",
-		"ValidationURL": base_url +"/iteers_mobile_money.c2b_api.validate"
+		"ConfirmationURL": base_url +"/iteers_mobile_money.c2b.c2b_api.confirm",
+		"ValidationURL": base_url +"/iteers_mobile_money.c2b.c2b_api.validate"
 	}
 
 	response_data = requests.post(
@@ -234,10 +234,10 @@ def get_request_form_data():
 	return frappe.parse_json(data)
 
 def enqueue_transaction_payment_processing(transaction):
-    enqueue('iteers_mobile_money.c2b_api.process_payment', transaction=transaction)
+    enqueue('iteers_mobile_money.c2b.c2b_api.process_payment', transaction=transaction)
 
 def enqueue_transaction_submission(transaction_doc_name):
-    enqueue('iteers_mobile_money.c2b_api.submit_payment', transaction_doc_name=transaction_doc_name)
+    enqueue('iteers_mobile_money.c2b.c2b_api.submit_payment', transaction_doc_name=transaction_doc_name)
 
 
 
