@@ -1,0 +1,232 @@
+{
+ "actions": [],
+ "creation": "2021-10-06 17:13:24.340853",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "assigned_payments_column",
+  "account_paid_from_assigned",
+  "account_paid_to_assigned",
+  "account_currency_assigned",
+  "column_break",
+  "unassigned_payments",
+  "account_paid_from_unassigned",
+  "account_paid_to_unassigned",
+  "account_currency_unassigned",
+  "unassigned_customer",
+  "section_break_12",
+  "mpesa_details",
+  "mpesa_shortcode",
+  "column_break_15",
+  "heading_16",
+  "transaction_type",
+  "production",
+  "daraja_settings_section",
+  "transaction_state",
+  "mpesa_server_settings_section",
+  "test_settings_column",
+  "mpesa_auth_test_url",
+  "test_app_registration_url",
+  "test_consumer_key",
+  "test_consumer_secret",
+  "production_settings_column",
+  "mpesa_auth_production_url",
+  "production_app_registration_url",
+  "production_consumer_key",
+  "production_consumer_secret"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "assigned_payments_column",
+   "fieldtype": "Heading",
+   "label": "Assigned Payments"
+  },
+  {
+   "fieldname": "account_paid_from_assigned",
+   "fieldtype": "Link",
+   "label": "Account Paid From",
+   "options": "Account"
+  },
+  {
+   "fieldname": "account_paid_to_assigned",
+   "fieldtype": "Link",
+   "label": "Account Paid To",
+   "options": "Account"
+  },
+  {
+   "fieldname": "account_currency_assigned",
+   "fieldtype": "Link",
+   "label": "Account Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "column_break",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unassigned_payments",
+   "fieldtype": "Heading",
+   "label": "Unassigned Payments"
+  },
+  {
+   "fieldname": "account_paid_from_unassigned",
+   "fieldtype": "Link",
+   "label": "Account Paid From",
+   "options": "Account"
+  },
+  {
+   "fieldname": "account_paid_to_unassigned",
+   "fieldtype": "Link",
+   "label": "Account Paid To",
+   "options": "Account"
+  },
+  {
+   "fieldname": "account_currency_unassigned",
+   "fieldtype": "Link",
+   "label": "Account Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "unassigned_customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "mpesa_details",
+   "fieldtype": "Heading",
+   "label": "Mpesa Details "
+  },
+  {
+   "fieldname": "mpesa_shortcode",
+   "fieldtype": "Data",
+   "label": "Mpesa Shortcode"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "heading_16",
+   "fieldtype": "Heading",
+   "label": "."
+  },
+  {
+   "fieldname": "transaction_type",
+   "fieldtype": "Data",
+   "label": "Transaction Type "
+  },
+  {
+   "default": "0",
+   "fieldname": "production",
+   "fieldtype": "Check",
+   "label": "Production"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "daraja_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Daraja Settings"
+  },
+  {
+   "fieldname": "transaction_state",
+   "fieldtype": "Select",
+   "label": "Transaction State",
+   "options": "Completed\nCancelled"
+  },
+  {
+   "fieldname": "mpesa_server_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Mpesa Server Settings"
+  },
+  {
+   "fieldname": "test_settings_column",
+   "fieldtype": "Column Break",
+   "label": "Test Settings"
+  },
+  {
+   "fieldname": "mpesa_auth_test_url",
+   "fieldtype": "Data",
+   "label": "Mpesa Auth Test Url"
+  },
+  {
+   "fieldname": "test_app_registration_url",
+   "fieldtype": "Data",
+   "label": "Test App Registration Url"
+  },
+  {
+   "fieldname": "test_consumer_key",
+   "fieldtype": "Data",
+   "label": "Test Consumer Key"
+  },
+  {
+   "fieldname": "test_consumer_secret",
+   "fieldtype": "Data",
+   "label": "Test Consumer Secret"
+  },
+  {
+   "fieldname": "production_settings_column",
+   "fieldtype": "Column Break",
+   "label": "Production Settings"
+  },
+  {
+   "fieldname": "mpesa_auth_production_url",
+   "fieldtype": "Data",
+   "label": "Mpesa Auth Production Url",
+   "mandatory_depends_on": "production"
+  },
+  {
+   "fieldname": "production_app_registration_url",
+   "fieldtype": "Data",
+   "label": "Production App Registration Url",
+   "mandatory_depends_on": "production"
+  },
+  {
+   "fieldname": "production_consumer_key",
+   "fieldtype": "Data",
+   "label": "Production Consumer Key",
+   "mandatory_depends_on": "production"
+  },
+  {
+   "fieldname": "production_consumer_secret",
+   "fieldtype": "Data",
+   "label": "Production Consumer Secret",
+   "mandatory_depends_on": "production"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2023-09-07 12:12:19.028456",
+ "modified_by": "Administrator",
+ "module": "Iteers Mobile Money",
+ "name": "Mpesa Payment Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

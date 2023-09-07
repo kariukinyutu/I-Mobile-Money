@@ -1,0 +1,41 @@
+{
+ "actions": [],
+ "creation": "2021-09-29 16:51:02.656671",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "test_field"
+ ],
+ "fields": [
+  {
+   "fieldname": "test_field",
+   "fieldtype": "Data",
+   "label": "Test Field"
+  }
+ ],
+ "links": [],
+ "modified": "2023-09-07 12:12:54.954809",
+ "modified_by": "Administrator",
+ "module": "Iteers Mobile Money",
+ "name": "Payment Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
