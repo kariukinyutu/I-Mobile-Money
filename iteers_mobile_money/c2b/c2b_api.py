@@ -97,10 +97,10 @@ def confirm():
 	mpesa_payment_settings = get_settings("Mpesa Payment Settings")
 	if request_ip in safcom_whitelisted_ips:
 		if mpesa_payment_settings.production:
-			transaction = get_request_form_data()
-			#enque the payment data for processing and submission
-			# enqueue_transaction_payment_processing(transaction)
-			process_payment(transaction)
+			# transaction = get_request_form_data()
+			# #enque the payment data for processing and submission
+			# # enqueue_transaction_payment_processing(transaction)
+			# process_payment(transaction)
 			#return process status
 			return {
 				'status':True,
@@ -113,15 +113,14 @@ def confirm():
 	
 	else:
 		if not mpesa_payment_settings.production:
-			transaction = get_request_form_data()
-			#enque the payment data for processing and submission
-			# enqueue_transaction_payment_processing(transaction)
-			process_payment(transaction)
+			# transaction = get_request_form_data()
+			# #enque the payment data for processing and submission
+			# # enqueue_transaction_payment_processing(transaction)
+			# process_payment(transaction)
 			#return process status
 			return {
 				'status':True,
-				'message':"Transaction added successfully",
-				'transaction':transaction
+				'message':"Transaction added successfully"
 			}
 		else:
 			return {
@@ -138,12 +137,21 @@ def validate():
 	request_ip = frappe.local.request_ip
 	mpesa_payment_settings = get_settings("Mpesa Payment Settings")
 	if request_ip in safcom_whitelisted_ips:
-
+		transaction = get_request_form_data()
+		#enque the payment data for processing and submission
+		# enqueue_transaction_payment_processing(transaction)
+		process_payment(transaction)
+  
 		response = frappe._dict({
 			"ResultCode": 0,
 			"ResultDesc":"Accepted"
         })
 	elif not request_ip in safcom_whitelisted_ips and not mpesa_payment_settings.production ==1:
+		transaction = get_request_form_data()
+		#enque the payment data for processing and submission
+		# enqueue_transaction_payment_processing(transaction)
+		process_payment(transaction)
+  
 		response = frappe._dict({
 			"ResultCode": 0,
 			"ResultDesc":"Accepted"
