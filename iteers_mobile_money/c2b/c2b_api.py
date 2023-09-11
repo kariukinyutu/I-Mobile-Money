@@ -120,7 +120,8 @@ def confirm():
 			#return process status
 			return {
 				'status':True,
-				'message':"Transaction added successfully"
+				'message':"Transaction added successfully",
+				'transaction':transaction
 			}
 		else:
 			return {
