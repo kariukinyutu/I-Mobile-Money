@@ -99,7 +99,8 @@ def confirm():
 		if mpesa_payment_settings.production:
 			transaction = get_request_form_data()
 			#enque the payment data for processing and submission
-			enqueue_transaction_payment_processing(transaction)
+			# enqueue_transaction_payment_processing(transaction)
+			process_payment(transaction)
 			#return process status
 			return {
 				'status':True,
@@ -114,7 +115,8 @@ def confirm():
 		if not mpesa_payment_settings.production:
 			transaction = get_request_form_data()
 			#enque the payment data for processing and submission
-			enqueue_transaction_payment_processing(transaction)
+			# enqueue_transaction_payment_processing(transaction)
+			process_payment(transaction)
 			#return process status
 			return {
 				'status':True,
@@ -133,12 +135,19 @@ def validate():
 	external validation is activated
 	'''
 	request_ip = frappe.local.request_ip
+	mpesa_payment_settings = get_settings("Mpesa Payment Settings")
 	if request_ip in safcom_whitelisted_ips:
 
 		response = frappe._dict({
 			"ResultCode": 0,
 			"ResultDesc":"Accepted"
         })
+	elif not request_ip in safcom_whitelisted_ips and not mpesa_payment_settings.production ==1:
+		response = frappe._dict({
+			"ResultCode": 0,
+			"ResultDesc":"Accepted"
+        })
+  
 	else:
 		response = frappe._dict({
 			"ResultCode": "C2B00016",
@@ -193,7 +202,8 @@ def process_payment(transaction):
 	doc.insert(ignore_permissions = True)
 	frappe.db.commit()
 	#now  enque the saved transaction for submission
-	enqueue_transaction_submission(doc.name)
+	# enqueue_transaction_submission(doc.name)
+	submit_payment(doc.name)
 
 def submit_payment(transaction_doc_name):
 	'''
@@ -233,8 +243,8 @@ def get_request_form_data():
 		data = frappe.local.form_dict.data
 	return frappe.parse_json(data)
 
-def enqueue_transaction_payment_processing(transaction):
-    enqueue('iteers_mobile_money.c2b.c2b_api.process_payment', transaction=transaction)
+# def enqueue_transaction_payment_processing(transaction):
+#     enqueue('iteers_mobile_money.c2b.c2b_api.process_payment', transaction=transaction)
 
 def enqueue_transaction_submission(transaction_doc_name):
     enqueue('iteers_mobile_money.c2b.c2b_api.submit_payment', transaction_doc_name=transaction_doc_name)
