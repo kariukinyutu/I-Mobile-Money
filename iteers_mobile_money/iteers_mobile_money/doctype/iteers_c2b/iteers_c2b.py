@@ -109,10 +109,9 @@ def confirm():
 	request_ip = frappe.local.request_ip
 	if request_ip in safcom_whitelisted_ips:
 		transaction = get_request_form_data()
-		print(transaction)
 		#enque the payment data for processing and submission
 		enqueue_transaction_payment_processing(transaction)
-		print(transaction)
+		# print(transaction)
 		
 		#return process status
 		return {

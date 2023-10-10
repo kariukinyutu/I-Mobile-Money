@@ -33,8 +33,7 @@ class MobilePaymentEntry(Document):
 		Method that runs before the document is 
 		saved
 		'''
-		print("*"*80)
-		print("erpnext_customer")
+
 		#check status hence action
 		if self.status == "Draft":			
 			pass
@@ -82,8 +81,7 @@ class MobilePaymentEntry(Document):
 		if cust_acc_docs:
 			#get linked customer account
 			erpnext_customer = cust_acc_docs[0].get('customer')
-			print("*"*80)
-			print(erpnext_customer)
+		
 			#now return the customer account
 			return {'status':True,'erpnext_customer':erpnext_customer}
 		else:
@@ -96,8 +94,11 @@ class MobilePaymentEntry(Document):
 		#get customer account
 		customer_account_details = self.get_account_account()
 		#get mobile payment settings
-		mobile_payment_settings = frappe.db.get_all("Mobile Payment Settings", filters={"mpesa_shortcode": self.business_short_code})
+		mobile_payment_settings_doc = frappe.db.get_all("Mobile Payment Settings", filters={"mpesa_shortcode": self.business_short_code}, fields=["*"])
 
+		if mobile_payment_settings_doc[0]:
+			mobile_payment_settings = mobile_payment_settings_doc[0]
+   
 		#define details based on account details status
 		if customer_account_details['status']:
 			customer = customer_account_details['erpnext_customer']
@@ -134,7 +135,10 @@ class MobilePaymentEntry(Document):
 			#stop execution of this function
 			return 
 		
-		mobile_payment_settings = frappe.db.get_all("Mobile Payment Settings", filters={"mpesa_shortcode": self.business_short_code})
+		mobile_payment_settings_doc = frappe.db.get_all("Mobile Payment Settings", filters={"mpesa_shortcode": self.business_short_code}, fields=["*"])
+		if mobile_payment_settings_doc[0]:
+			mobile_payment_settings = mobile_payment_settings_doc[0]
+        
 		party_account = mobile_payment_settings.get("account_paid_from_assigned")
 		#if type is recieve go ahead an pull the payments
 		arguments =  {
