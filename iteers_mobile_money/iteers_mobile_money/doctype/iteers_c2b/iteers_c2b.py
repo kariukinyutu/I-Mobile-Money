@@ -127,7 +127,7 @@ def confirm():
 @frappe.whitelist(allow_guest = True)
 def validate():
 	'''
-	Function that recives a validation request from mpesa before a
+	Function that receives a validation request from mpesa before a
 	transaction is completed. A request is only sent to this URL is 
 	external validation is activated
 	'''			
