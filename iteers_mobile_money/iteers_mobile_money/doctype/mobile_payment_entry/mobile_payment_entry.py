@@ -33,6 +33,8 @@ class MobilePaymentEntry(Document):
 		Method that runs before the document is 
 		saved
 		'''
+		print("*"*80)
+		print("erpnext_customer")
 		#check status hence action
 		if self.status == "Draft":			
 			pass
@@ -80,7 +82,8 @@ class MobilePaymentEntry(Document):
 		if cust_acc_docs:
 			#get linked customer account
 			erpnext_customer = cust_acc_docs[0].get('customer')
-		
+			print("*"*80)
+			print(erpnext_customer)
 			#now return the customer account
 			return {'status':True,'erpnext_customer':erpnext_customer}
 		else:
