@@ -54,7 +54,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Mode of Payment",
-   "options": "\nCash\nMPesa\nBank"
+   "options": "\nCash\nMpesa\nBank"
   },
   {
    "fieldname": "type_of_entry",
@@ -145,7 +145,7 @@
   }
  ],
  "links": [],
- "modified": "2023-10-10 12:45:06.591530",
+ "modified": "2023-10-10 13:19:15.007245",
  "modified_by": "Administrator",
  "module": "Iteers Mobile Money",
  "name": "Mobile Payment Entry",
