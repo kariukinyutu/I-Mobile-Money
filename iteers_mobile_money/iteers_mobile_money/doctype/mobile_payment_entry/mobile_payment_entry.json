@@ -127,7 +127,7 @@
    "fieldtype": "Link",
    "label": "Amended From",
    "no_copy": 1,
-   "options": "External Payment Entry",
+   "options": "Mobile Payment Entry",
    "print_hide": 1,
    "read_only": 1
   },
@@ -145,7 +145,7 @@
   }
  ],
  "links": [],
- "modified": "2023-10-10 09:17:49.401374",
+ "modified": "2023-10-10 12:45:06.591530",
  "modified_by": "Administrator",
  "module": "Iteers Mobile Money",
  "name": "Mobile Payment Entry",
