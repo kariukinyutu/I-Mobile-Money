@@ -60,7 +60,7 @@ class Iteersc2b(Document):
   
 		#determine whether mpesa is production or test
 		if self.production:
-			mpesa_endpoint = 'https://api.safaricom.co.ke/mpesa/c2b/v2/registerurl'
+			mpesa_endpoint = 'https://api.safaricom.co.ke/mpesa/c2b/v1/registerurl'
 			
 		else:
 			mpesa_endpoint = 'https://sandbox.safaricom.co.ke/mpesa/c2b/v1/registerurl'
@@ -73,8 +73,8 @@ class Iteersc2b(Document):
 		req_body = {
 			"ShortCode":organization_shortcode,
 			"ResponseType":transaction_state,
-			"ConfirmationURL": base_url +"api/method/mobile_money.mobile_money.doctype.c2b_payments.c2b_payments.confirm",
-			"ValidationURL": base_url +"api/method/mobile_money.mobile_money.doctype.c2b_payments.c2b_payments.validate"
+			"ConfirmationURL": base_url +"api/method/iteers_mobile_money.iteers_mobile_money.doctype.iteers_c2b.iteers_c2b.confirm",
+			"ValidationURL": base_url +"api/method/iteers_mobile_money.iteers_mobile_money.doctype.iteers_c2b.iteers_c2b.validate"
 		}
 
 		response_data = requests.post(
@@ -82,16 +82,14 @@ class Iteersc2b(Document):
 			json = req_body,
 			headers = headers
 		)
-
-		# if response_data == 200:
-		# 	self.registered = "Registered"
-		# else:
-		# 	print(response_data)
 		
 		response_result = response_data.json()
+		if not response_result.get("requestId") in response_result.keys():
+			self.registered = "Registered"
+		else:
+			frappe.throw(response_result.get("errorMessage"))
   		#return the response data
-		print(response_result)
-		print(response_result.get("requestId"))
+	
 		return response_data.json()
 
 #define global variables
