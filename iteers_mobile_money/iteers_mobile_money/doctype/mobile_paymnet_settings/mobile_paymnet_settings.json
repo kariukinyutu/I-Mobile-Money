@@ -1,6 +1,7 @@
 {
  "actions": [],
- "creation": "2021-10-06 17:13:24.340853",
+ "creation": "2023-10-10 09:40:55.952519",
+ "default_view": "List",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -22,20 +23,7 @@
   "column_break_15",
   "heading_16",
   "transaction_type",
-  "production",
-  "daraja_settings_section",
-  "transaction_state",
-  "mpesa_server_settings_section",
-  "test_settings_column",
-  "mpesa_auth_test_url",
-  "test_app_registration_url",
-  "test_consumer_key",
-  "test_consumer_secret",
-  "production_settings_column",
-  "mpesa_auth_production_url",
-  "production_app_registration_url",
-  "production_consumer_key",
-  "production_consumer_secret"
+  "production"
  ],
  "fields": [
   {
@@ -133,85 +121,13 @@
    "fieldname": "production",
    "fieldtype": "Check",
    "label": "Production"
-  },
-  {
-   "collapsible": 1,
-   "fieldname": "daraja_settings_section",
-   "fieldtype": "Section Break",
-   "label": "Daraja Settings"
-  },
-  {
-   "fieldname": "transaction_state",
-   "fieldtype": "Select",
-   "label": "Transaction State",
-   "options": "Completed\nCancelled"
-  },
-  {
-   "fieldname": "mpesa_server_settings_section",
-   "fieldtype": "Section Break",
-   "label": "Mpesa Server Settings"
-  },
-  {
-   "fieldname": "test_settings_column",
-   "fieldtype": "Column Break",
-   "label": "Test Settings"
-  },
-  {
-   "fieldname": "mpesa_auth_test_url",
-   "fieldtype": "Data",
-   "label": "Mpesa Auth Test Url"
-  },
-  {
-   "fieldname": "test_app_registration_url",
-   "fieldtype": "Data",
-   "label": "Test App Registration Url"
-  },
-  {
-   "fieldname": "test_consumer_key",
-   "fieldtype": "Data",
-   "label": "Test Consumer Key"
-  },
-  {
-   "fieldname": "test_consumer_secret",
-   "fieldtype": "Data",
-   "label": "Test Consumer Secret"
-  },
-  {
-   "fieldname": "production_settings_column",
-   "fieldtype": "Column Break",
-   "label": "Production Settings"
-  },
-  {
-   "fieldname": "mpesa_auth_production_url",
-   "fieldtype": "Data",
-   "label": "Mpesa Auth Production Url",
-   "mandatory_depends_on": "production"
-  },
-  {
-   "fieldname": "production_app_registration_url",
-   "fieldtype": "Data",
-   "label": "Production App Registration Url",
-   "mandatory_depends_on": "production"
-  },
-  {
-   "fieldname": "production_consumer_key",
-   "fieldtype": "Data",
-   "label": "Production Consumer Key",
-   "mandatory_depends_on": "production"
-  },
-  {
-   "fieldname": "production_consumer_secret",
-   "fieldtype": "Data",
-   "label": "Production Consumer Secret",
-   "mandatory_depends_on": "production"
   }
  ],
- "issingle": 1,
  "links": [],
- "modified": "2023-09-07 12:12:19.028456",
+ "modified": "2023-10-10 09:52:22.007465",
  "modified_by": "Administrator",
  "module": "Iteers Mobile Money",
- "name": "Mpesa Payment Settings",
+ "name": "Mobile Paymnet Settings",
  "owner": "Administrator",
  "permissions": [
   {

@@ -5,5 +5,5 @@
 from frappe.tests.utils import FrappeTestCase
 
 
-class TestMpesaPaymentEntry(FrappeTestCase):
+class TestMobilePaymnetSettings(FrappeTestCase):
 	pass

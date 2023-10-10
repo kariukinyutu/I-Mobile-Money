@@ -5,5 +5,5 @@
 from frappe.tests.utils import FrappeTestCase
 
 
-class TestPaymentType(FrappeTestCase):
+class TestIteersc2b(FrappeTestCase):
 	pass

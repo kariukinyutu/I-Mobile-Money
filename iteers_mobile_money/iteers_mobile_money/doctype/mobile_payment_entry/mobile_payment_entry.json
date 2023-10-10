@@ -1,7 +1,8 @@
 {
  "actions": [],
  "autoname": "format:PAY-{##############}",
- "creation": "2023-09-04 11:04:29.172563",
+ "creation": "2023-10-10 09:17:49.401374",
+ "default_view": "List",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -13,6 +14,7 @@
   "type_of_entry",
   "transaction_time",
   "payment_reference",
+  "new_org_account_balance",
   "column_break_8",
   "customer_first_name",
   "customer_middle_name",
@@ -72,6 +74,11 @@
    "label": "Payment Reference"
   },
   {
+   "fieldname": "new_org_account_balance",
+   "fieldtype": "Data",
+   "label": "New Org Account Balance"
+  },
+  {
    "fieldname": "column_break_8",
    "fieldtype": "Column Break"
   },
@@ -120,7 +127,7 @@
    "fieldtype": "Link",
    "label": "Amended From",
    "no_copy": 1,
-   "options": "Mpesa Payment Entry",
+   "options": "External Payment Entry",
    "print_hide": 1,
    "read_only": 1
   },
@@ -138,10 +145,10 @@
   }
  ],
  "links": [],
- "modified": "2023-09-07 12:12:42.998169",
+ "modified": "2023-10-10 09:17:49.401374",
  "modified_by": "Administrator",
  "module": "Iteers Mobile Money",
- "name": "Mpesa Payment Entry",
+ "name": "Mobile Payment Entry",
  "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
@@ -154,6 +161,18 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Mpesa Initiator",
    "share": 1,
    "write": 1
   }
