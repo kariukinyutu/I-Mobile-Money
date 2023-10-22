@@ -111,7 +111,6 @@ def confirm():
 		transaction = get_request_form_data()
 		#enque the payment data for processing and submission
 		enqueue_transaction_payment_processing(transaction)
-		# print(transaction)
 		
 		#return process status
 		return {
@@ -157,6 +156,7 @@ def process_payment(transaction):
 	 output:
 	 	None
 	'''
+	
 	#set the user to Administrator to avoid permission issue
 	frappe.session.user = "Administrator"
 
