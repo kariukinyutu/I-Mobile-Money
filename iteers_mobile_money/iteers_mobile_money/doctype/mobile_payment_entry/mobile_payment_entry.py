@@ -118,7 +118,7 @@ class MobilePaymentEntry(Document):
 		new_payment.save(ignore_permissions = True)
 		frappe.db.commit()
 		#now submite the payment entry
-		# new_payment.submit()
+		new_payment.submit()
 		frappe.db.commit()
 		#Now add the linked payment entry to payment entry
 		self.linked_payment_entry = new_payment.name
