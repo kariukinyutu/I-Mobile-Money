@@ -60,10 +60,10 @@ class Iteersc2b(Document):
   
 		#determine whether mpesa is production or test
 		if self.production:
-			mpesa_endpoint = 'https://api.safaricom.co.ke/mpesa/c2b/v1/registerurl'
+			mpesa_endpoint = 'https://api.safaricom.co.ke/mpesa/c2b/v2/registerurl'
 			
 		else:
-			mpesa_endpoint = 'https://sandbox.safaricom.co.ke/mpesa/c2b/v1/registerurl'
+			mpesa_endpoint = 'https://sandbox.safaricom.co.ke/mpesa/c2b/v2/registerurl'
 		
 		headers = {
 			'Authorization': 'Bearer ' + self.oauth(),
@@ -84,6 +84,8 @@ class Iteersc2b(Document):
 		)
 		
 		response_result = response_data.json()
+		print("*"*80)
+		print(response_result)
 		if not response_result.get("requestId") in response_result.keys():
 			self.registered = "Registered"
 		else:
